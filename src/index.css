@@ -1,0 +1,134 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Inter:wght@300;400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Orbitron', ui-sans-serif, system-ui, sans-serif;
+  
+  --color-neon-primary: #00E5FF; /* Cyan for primary accents */
+  --color-neon-secondary: #FFFFFF; /* White for secondary accents */
+  --color-neon-accent: #00FFC6;
+  --color-bg-dark: #030A0F;
+  --color-text-primary: #FFFFFF; /* Pure white for primary text */
+  --color-text-secondary: #E0E0E0; /* Off-white for secondary text */
+  --color-body: #F5F5F5; /* Light gray for body text */
+  --color-border-glow: rgba(0,229,255,0.3);
+}
+
+body {
+  background-color: var(--color-bg-dark);
+  background-image: 
+    radial-gradient(circle at center, rgba(0,229,255,0.1), transparent 70%),
+    linear-gradient(rgba(0,229,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,229,255,0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 40px 40px, 40px 40px;
+  background-position: center center, center top, center top;
+  background-attachment: fixed;
+  color: var(--color-body);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6, .heading-neon {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-primary);
+  text-shadow: 0 0 8px rgba(255,255,255,0.8), 0 0 20px rgba(0,229,255,0.4);
+}
+
+.subheading-neon {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--color-text-secondary);
+  text-shadow: 0 0 6px rgba(255,255,255,0.4);
+}
+
+p, span {
+  font-family: var(--font-sans);
+}
+
+.highlight-neon {
+  font-family: var(--font-display);
+  color: var(--color-neon-primary);
+  text-shadow: 0 0 12px rgba(0, 229, 255, 0.8);
+}
+
+.card-neon, .glow-container {
+  background-color: rgba(0, 20, 25, 0.6);
+  border: 1px solid rgba(0,229,255,0.2);
+  border-radius: 18px;
+  box-shadow: 0 0 25px rgba(0,229,255,0.1);
+  backdrop-filter: blur(12px);
+}
+
+.glow-container {
+  box-shadow: 0 0 30px rgba(0,229,255,0.15), inset 0 0 15px rgba(0,229,255,0.05);
+}
+
+.btn-neon {
+  background-color: transparent;
+  border: 1px solid var(--color-neon-primary);
+  color: var(--color-text-primary);
+  transition: 0.3s ease;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: 8px;
+}
+
+.btn-neon:hover, .btn-neon.active {
+  background-color: var(--color-neon-primary);
+  color: #001010;
+  box-shadow: 0 0 20px rgba(0,229,255,0.8);
+  transform: scale(1.03);
+}
+
+.matrix-input {
+  background-color: rgba(0, 20, 25, 0.6);
+  border: 1px solid var(--color-border-glow);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+}
+
+.matrix-input:focus {
+  border-color: var(--color-neon-primary);
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.3);
+  outline: none;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 229, 255, 0.3);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 229, 255, 0.6);
+}
+
+@keyframes glow_pulse {
+  0% { box-shadow: 0 0 10px rgba(0,229,255,0.5); }
+  50% { box-shadow: 0 0 30px rgba(0,229,255,0.8); }
+  100% { box-shadow: 0 0 10px rgba(0,229,255,0.5); }
+}
+
+@keyframes scan {
+  0% { top: 0; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+.animate-glow-pulse {
+  animation: glow_pulse 2.5s infinite;
+}

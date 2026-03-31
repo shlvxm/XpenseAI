@@ -1,0 +1,5 @@
+{
+  "name": "SmartExpense AI",
+  "description": "AI-powered receipt & expense intelligence platform",
+  "requestFramePermissions": ["microphone", "camera"]
+}
