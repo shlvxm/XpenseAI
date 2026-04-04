@@ -4,7 +4,7 @@ const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
 export async function parseReceiptImage(base64Image: string, mimeType: string) {
   const response = await ai.models.generateContent({
-    model: "gemini-3.1-pro-preview",
+    model: "gemini-3-flash-preview",
     contents: {
       parts: [
         {
@@ -50,7 +50,7 @@ export async function parseReceiptImage(base64Image: string, mimeType: string) {
 
 export async function parseVoiceExpense(text: string) {
   const response = await ai.models.generateContent({
-    model: "gemini-3.1-pro-preview",
+    model: "gemini-3-flash-preview",
     contents: `You are an expert financial assistant. Parse this spoken expense into structured data: "${text}"
     Extract the following fields:
     - merchant: The exact purpose of the expense or whom the money was paid to (e.g., "Starbucks", "Uber", "Lunch", "Groceries").
